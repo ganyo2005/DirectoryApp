@@ -25,18 +25,20 @@ class UserProvider extends ChangeNotifier {
                 user.email.toLowerCase().contains(query.toLowerCase()),
           )
           .toList();
-      print(query);
     }
     notifyListeners();
   }
 
   Future<void> addData() async {
+    if (userData.isNotEmpty) {
+      return;
+    }
     isLoading = true;
+    notifyListeners();
+
     error = null;
 
     try {
-      await Future.delayed(Duration(seconds: 10));
-      print(isLoading);
       allData = await ApiService().api();
       userData = List.from(allData);
       userData = sortAndFilerUsers(userData);
